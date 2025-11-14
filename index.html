@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popowicz Practice Questions</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Lucide icons as inline SVG components
+        const Timer = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="10" y1="2" x2="14" y2="2"></line>
+                <line x1="12" y1="14" x2="15" y2="11"></line>
+                <circle cx="12" cy="14" r="8"></circle>
+            </svg>
+        );
+
+        const Trophy = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+        );
+
+        const Play = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+        );
+
+        const Check = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        );
+
+        const X = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        );
+
+        const Glasses = ({ className }) => (
+            <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="6" cy="15" r="4"></circle>
+                <circle cx="18" cy="15" r="4"></circle>
+                <path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"></path>
+                <path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"></path>
+                <path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"></path>
+            </svg>
+        );
+
+        // Question Bank - 30 questions across 3 sets
+        const QUESTION_SETS = [
+          // SET 1
+          [
+            {
+              id: 1,
+              category: "Categorical Logic",
+              difficulty: "Beginner",
+              question: "Dylan has a long neck. All giraffes have long necks. Therefore, Dylan is a giraffe. This argument is:",
+              options: [
+                "Invalid - Affirming the Consequent",
+                "Valid - Modus Ponens",
+                "Valid - Categorical Syllogism",
+                "Invalid - Denying the Antecedent"
+              ],
+              correctAnswer: 0,
+              explanation: "This commits the fallacy of Affirming the Consequent. The form is: If P then Q, Q is true, therefore P. Just because Dylan has a long neck (Q) doesn't mean he's a giraffe (P). Many things have long necks! The argument reverses the conditional incorrectly.",
+              logicalStructure: "Formal Fallacy - Affirming the Consequent: (P→Q, Q, ∴P) is INVALID"
+            },
+            {
+              id: 2,
+              category: "Truth Functional Logic",
+              difficulty: "Beginner",
+              question: "If it's raining, then the ground is wet. The ground is wet. Therefore:",
+              options: [
+                "We cannot conclude it's raining (could be sprinklers, etc.)",
+                "It must be raining",
+                "It's not raining",
+                "The ground will stay wet"
+              ],
+              correctAnswer: 0,
+              explanation: "This is the Affirming the Consequent fallacy. While rain causes wet ground, wet ground doesn't prove rain - there are other causes (sprinklers, flooding, dew, etc.). The conditional only goes one direction.",
+              logicalStructure: "Invalid Conditional Reasoning - Multiple sufficient conditions for one necessary condition"
+            },
+            {
+              id: 3,
+              category: "Informal Fallacies",
+              difficulty: "Beginner",
+              question: "Professor Popowicz's grading policy is too harsh because he's clearly just a mean person. This is:",
+              options: [
+                "Ad Hominem - attacking character instead of argument",
+                "Valid criticism of the policy",
+                "Straw Man fallacy",
+                "Appeal to Authority"
+              ],
+              correctAnswer: 0,
+              explanation: "This is Ad Hominem (attacking the person). The argument attacks Popowicz's character rather than addressing the actual grading policy. Even if he were mean, that doesn't make the policy invalid - we need to evaluate the policy on its merits.",
+              logicalStructure: "Informal Fallacy - Ad Hominem attacks the arguer rather than the argument"
+            },
+            {
+              id: 4,
+              category: "Checking Arguments for Validity",
+              difficulty: "Intermediate",
+              question: "All students who study hard pass the class. Maria passed the class. Therefore, Maria studied hard. This argument is:",
+              options: [
+                "Invalid - Affirming the Consequent",
+                "Valid and Sound",
+                "Valid but Unsound",
+                "Invalid - Undistributed Middle"
+              ],
+              correctAnswer: 0,
+              explanation: "Invalid! This affirms the consequent. Just because studying hard is sufficient for passing doesn't mean it's necessary. Maria could have passed by being naturally talented, getting lucky, or other means. The logic doesn't work backwards.",
+              logicalStructure: "Invalid: (All S are P, x is P, ∴ x is S) - Affirming the Consequent"
+            },
+            {
+              id: 5,
+              category: "Logical Reasoning",
+              difficulty: "Intermediate",
+              question: "Either we increase funding for public schools or education quality will decline. We increased funding. Therefore:",
+              options: [
+                "We cannot conclude education quality won't decline",
+                "Education quality will definitely improve",
+                "Education quality won't decline",
+                "We should increase funding more"
+              ],
+              correctAnswer: 0,
+              explanation: "This commits the fallacy of affirming one disjunct. Just because we did one option doesn't guarantee the outcome - other factors could still cause quality to decline. Funding is not the only factor affecting education quality.",
+              logicalStructure: "Invalid: (P or Q, P, ∴ not Q) - Affirming one disjunct doesn't eliminate the other"
+            },
+            {
+              id: 6,
+              category: "Inductive Reasoning",
+              difficulty: "Intermediate",
+              question: "Every philosophy student I've met enjoys debating. Therefore, all philosophy students enjoy debating. This is:",
+              options: [
+                "Hasty Generalization - insufficient sample",
+                "Strong inductive reasoning",
+                "Valid deductive reasoning",
+                "Appeal to Authority"
+              ],
+              correctAnswer: 0,
+              explanation: "This is a Hasty Generalization. Your personal experience with some philosophy students is not sufficient evidence to conclude ALL philosophy students enjoy debating. The sample size is too small and potentially biased.",
+              logicalStructure: "Weak Inductive Argument - Generalizing from insufficient or biased sample"
+            },
+            {
+              id: 7,
+              category: "Formal Fallacies",
+              difficulty: "Advanced",
+              question: "If you understand logic, you can identify fallacies. You can't identify fallacies. Therefore, you don't understand logic. This is:",
+              options: [
+                "Valid - Modus Tollens",
+                "Invalid - Denying the Antecedent",
+                "Invalid - Affirming the Consequent",
+                "Valid but Unsound"
+              ],
+              correctAnswer: 0,
+              explanation: "This is valid Modus Tollens! If P then Q, not Q, therefore not P. If understanding logic guarantees fallacy identification, and you can't identify fallacies, we can validly conclude you don't understand logic. The structure is sound.",
+              logicalStructure: "Valid: Modus Tollens (P→Q, ¬Q, ∴¬P)"
+            },
+            {
+              id: 8,
+              category: "Fallacy Identification",
+              difficulty: "Advanced",
+              question: "If we allow AI in classrooms, students will stop thinking critically, then they'll become dependent on technology, and eventually humanity will lose all independent thought. This is:",
+              options: [
+                "Slippery Slope fallacy",
+                "Valid causal reasoning",
+                "False Dilemma",
+                "Straw Man"
+              ],
+              correctAnswer: 0,
+              explanation: "Classic Slippery Slope! It assumes one action will inevitably lead to extreme consequences without justifying each causal step. There's no reason allowing AI must lead to complete loss of independent thought - we can have middle-ground policies.",
+              logicalStructure: "Informal Fallacy - Slippery Slope: Unjustified chain of consequences"
+            },
+            {
+              id: 9,
+              category: "Categorical Logic",
+              difficulty: "Advanced",
+              question: "Some professors are researchers. All researchers are critical thinkers. Therefore, some professors are critical thinkers. This is:",
+              options: [
+                "Valid - Categorical Syllogism (Darii)",
+                "Invalid - Undistributed Middle",
+                "Invalid - Illicit Major",
+                "Valid but Unsound"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid! This follows the Darii form: Some A are B, All B are C, therefore Some A are C. If some professors are researchers, and all researchers think critically, then at least some professors must be critical thinkers. The logic is sound.",
+              logicalStructure: "Valid Categorical Syllogism - Darii Form (Some A are B, All B are C, ∴ Some A are C)"
+            },
+            {
+              id: 10,
+              category: "Checking Arguments for Validity",
+              difficulty: "Advanced",
+              question: "No logical arguments are based on emotions. This argument is based on emotions. Therefore, this is not a logical argument. This is:",
+              options: [
+                "Valid - Modus Tollens form",
+                "Invalid - Circular reasoning",
+                "Self-refuting",
+                "Invalid - Affirming the Consequent"
+              ],
+              correctAnswer: 0,
+              explanation: "This is valid! Form: No A are B, x is B, therefore x is not A. The logic structure is correct. (Note: the argument might be self-referential or have other issues, but the logical FORM is valid.)",
+              logicalStructure: "Valid: Categorical form (No A are B, x is B, ∴ x is not A)"
+            }
+          ],
+          // SET 2
+          [
+            {
+              id: 11,
+              category: "Truth Functional Logic",
+              difficulty: "Beginner",
+              question: "If it rains, then the ground gets wet. It's raining. Therefore:",
+              options: [
+                "The ground is wet (Valid - Modus Ponens)",
+                "The ground might be wet",
+                "We can't determine if the ground is wet",
+                "It will stop raining soon"
+              ],
+              correctAnswer: 0,
+              explanation: "This is valid Modus Ponens! If P then Q, P is true, therefore Q must be true. Since it's raining (P) and rain causes wet ground (P→Q), we can validly conclude the ground is wet (Q).",
+              logicalStructure: "Valid Deductive Form - Modus Ponens: (P→Q, P, ∴Q)"
+            },
+            {
+              id: 12,
+              category: "Categorical Logic",
+              difficulty: "Beginner",
+              question: "No procrastinators are highly productive people. Alex is highly productive. Therefore, Alex is not a procrastinator. This is:",
+              options: [
+                "Valid categorical syllogism",
+                "Invalid - Affirming the Consequent",
+                "Invalid - Undistributed Middle",
+                "Valid but Unsound"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid! This follows the form: No A are B, x is B, therefore x is not A. If no procrastinators are highly productive, and Alex is highly productive, then Alex cannot be a procrastinator. The categorical logic is correct.",
+              logicalStructure: "Valid Categorical Syllogism - Universal Negative to Particular Negative"
+            },
+            {
+              id: 13,
+              category: "Informal Fallacies",
+              difficulty: "Beginner",
+              question: "Professor Popowicz must be a great teacher because all my friends say he's amazing. This reasoning commits:",
+              options: [
+                "Appeal to Popularity (bandwagon)",
+                "Valid argument from testimony",
+                "Ad Hominem",
+                "Hasty Generalization"
+              ],
+              correctAnswer: 0,
+              explanation: "This is Appeal to Popularity (argumentum ad populum). Just because many people believe something doesn't make it true. We'd need evidence of his teaching effectiveness beyond popularity - maybe student learning outcomes, pedagogical methods, etc.",
+              logicalStructure: "Informal Fallacy - Appeal to Popularity: Popularity ≠ Truth"
+            },
+            {
+              id: 14,
+              category: "Checking Arguments for Validity",
+              difficulty: "Intermediate",
+              question: "Either it's raining or it's snowing. It's not snowing. Therefore, it's raining. This argument is:",
+              options: [
+                "Valid - Disjunctive Syllogism",
+                "Invalid - False Dilemma",
+                "Invalid - Affirming the Consequent",
+                "Valid only if we know these are the only options"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid Disjunctive Syllogism! The form is: P or Q, not Q, therefore P. Given only two options and eliminating one, we can validly conclude the other. (Note: if there were other weather options not mentioned, the premise would be false, but the LOGIC would still be valid.)",
+              logicalStructure: "Valid Form - Disjunctive Syllogism: (P∨Q, ¬Q, ∴P)"
+            },
+            {
+              id: 15,
+              category: "Logical Reasoning",
+              difficulty: "Intermediate",
+              question: "All mammals are warm-blooded. Some warm-blooded animals are not mammals (birds). Therefore, being warm-blooded is:",
+              options: [
+                "Necessary but not sufficient for being a mammal",
+                "Sufficient but not necessary for being a mammal",
+                "Both necessary and sufficient",
+                "Neither necessary nor sufficient"
+              ],
+              correctAnswer: 0,
+              explanation: "Warm-bloodedness is NECESSARY (all mammals must be warm-blooded) but NOT SUFFICIENT (being warm-blooded doesn't make you a mammal - birds are warm-blooded too). This is a key distinction in conditional logic.",
+              logicalStructure: "Conditional Logic - Necessary vs Sufficient conditions"
+            },
+            {
+              id: 16,
+              category: "Inductive Reasoning",
+              difficulty: "Intermediate",
+              question: "Professor Popowicz has given a pop quiz every Friday for the past 6 weeks. Today is Friday. Therefore, there will probably be a pop quiz today. This is:",
+              options: [
+                "Strong inductive argument",
+                "Deductively certain",
+                "Weak inductive argument",
+                "Formal fallacy"
+              ],
+              correctAnswer: 0,
+              explanation: "Strong inductive reasoning! Six consistent instances create a reliable pattern. While not deductively certain (he could break the pattern), the evidence strongly suggests a quiz is likely. This is good inductive thinking based on observed regularity.",
+              logicalStructure: "Strong Inductive Argument - Pattern recognition from sufficient sample size"
+            },
+            {
+              id: 17,
+              category: "Formal Fallacies",
+              difficulty: "Advanced",
+              question: "All students who attend every class pass. Some students pass. Therefore, some students attend every class. This is:",
+              options: [
+                "Invalid - Affirming the Consequent",
+                "Valid - Existential Import",
+                "Valid - Some A are B conversion",
+                "Invalid - Illicit Minor"
+              ],
+              correctAnswer: 0,
+              explanation: "Invalid! This affirms the consequent in categorical form. Just because attending every class is sufficient for passing doesn't mean it's necessary. Students could pass by studying hard, natural talent, or other means without perfect attendance.",
+              logicalStructure: "Invalid: Affirming the Consequent in categorical form (All A are B, Some are B, ∴ Some are A)"
+            },
+            {
+              id: 18,
+              category: "Checking Arguments for Validity",
+              difficulty: "Advanced",
+              question: "If Dylan is a giraffe, then Dylan has a long neck. Dylan does not have a long neck. Therefore, Dylan is not a giraffe. This is:",
+              options: [
+                "Valid - Modus Tollens",
+                "Invalid - Denying the Antecedent",
+                "Invalid - Affirming the Consequent",
+                "Valid - Contrapositive"
+              ],
+              correctAnswer: 0,
+              explanation: "Perfectly valid Modus Tollens! If P then Q, not Q, therefore not P. If being a giraffe guarantees a long neck, and Dylan lacks a long neck, we can definitively conclude Dylan is not a giraffe. Excellent logical reasoning!",
+              logicalStructure: "Valid: Modus Tollens (P→Q, ¬Q, ∴¬P) - Denying consequent to deny antecedent"
+            },
+            {
+              id: 19,
+              category: "Fallacy Identification",
+              difficulty: "Advanced",
+              question: "We should reject Professor Smith's argument about grade inflation because Professor Smith failed his own comprehensive exams twice in grad school. This is:",
+              options: [
+                "Ad Hominem - irrelevant personal attack",
+                "Valid criticism based on credibility",
+                "Tu Quoque fallacy",
+                "Genetic Fallacy"
+              ],
+              correctAnswer: 0,
+              explanation: "Ad Hominem fallacy. Professor Smith's past exam failures are irrelevant to whether his current argument about grade inflation is sound. We need to evaluate the argument's merits, not the arguer's academic history. Attack the argument, not the person!",
+              logicalStructure: "Informal Fallacy - Ad Hominem: Past performance ≠ argument validity"
+            },
+            {
+              id: 20,
+              category: "Truth Functional Logic",
+              difficulty: "Advanced",
+              question: "It's not true that both the exam is today AND I'm unprepared. The exam is today. Therefore:",
+              options: [
+                "I'm prepared (Valid - De Morgan's Law)",
+                "I'm unprepared",
+                "The exam isn't today",
+                "Cannot determine"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid reasoning using De Morgan's Law! If ¬(P ∧ Q) and P is true, then ¬Q must be true. Since it's not the case that both are true, and the exam IS today, then I must be prepared. This is logically sound.",
+              logicalStructure: "Valid: De Morgan's Law (¬(P∧Q), P, ∴¬Q)"
+            }
+          ],
+          // SET 3
+          [
+            {
+              id: 21,
+              category: "Fallacy Identification",
+              difficulty: "Beginner",
+              question: "Everyone in my dorm believes free will doesn't exist, so it must be true. This commits:",
+              options: [
+                "Appeal to Popularity (Bandwagon)",
+                "Valid consensus reasoning",
+                "Appeal to Authority",
+                "Hasty Generalization"
+              ],
+              correctAnswer: 0,
+              explanation: "This is Appeal to Popularity. The fact that many people believe something doesn't make it true, especially on complex philosophical questions. Truth isn't determined by consensus, particularly in a limited sample like one dorm.",
+              logicalStructure: "Informal Fallacy - Argumentum ad Populum: Majority belief ≠ Truth"
+            },
+            {
+              id: 22,
+              category: "Logical Reasoning",
+              difficulty: "Beginner",
+              question: "If the library is open, then I can study. I can study. Therefore:",
+              options: [
+                "Cannot conclude the library is open (might study elsewhere)",
+                "The library must be open",
+                "The library is closed",
+                "I will study at the library"
+              ],
+              correctAnswer: 0,
+              explanation: "This affirms the consequent. Just because the library being open is sufficient for studying doesn't mean it's necessary. You could study at home, a coffee shop, or elsewhere. The conditional doesn't work backwards.",
+              logicalStructure: "Invalid: Affirming the Consequent (P→Q, Q, ∴P)"
+            },
+            {
+              id: 23,
+              category: "Categorical Logic",
+              difficulty: "Beginner",
+              question: "All logic students are critical thinkers. Jamie is a logic student. Therefore, Jamie is a critical thinker. This is:",
+              options: [
+                "Valid - Universal Instantiation",
+                "Invalid - Affirming the Consequent",
+                "Valid but Unsound",
+                "Invalid - Hasty Generalization"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid! This is proper Universal Instantiation: All A are B, x is A, therefore x is B. If all logic students are critical thinkers and Jamie is a logic student, Jamie must be a critical thinker. Classic valid form.",
+              logicalStructure: "Valid: Universal Instantiation (∀x(Ax→Bx), Aj, ∴Bj)"
+            },
+            {
+              id: 24,
+              category: "Inductive Reasoning",
+              difficulty: "Intermediate",
+              question: "The sun has risen every day for billions of years. Therefore, the sun will rise tomorrow. This is:",
+              options: [
+                "Strong inductive argument",
+                "Deductively valid",
+                "Weak inductive argument",
+                "Circular reasoning"
+              ],
+              correctAnswer: 0,
+              explanation: "This is a strong inductive argument based on an enormous amount of consistent evidence. While not deductively certain (the sun could theoretically explode tonight), the probability based on past evidence makes this excellent inductive reasoning.",
+              logicalStructure: "Strong Induction - Extremely large sample size supports high probability"
+            },
+            {
+              id: 25,
+              category: "Checking Arguments for Validity",
+              difficulty: "Intermediate",
+              question: "If you get an A in logic, you understand the material. You don't get an A. Therefore, you don't understand the material. This is:",
+              options: [
+                "Invalid - Denying the Antecedent",
+                "Valid - Modus Tollens",
+                "Invalid - Affirming the Consequent",
+                "Valid - Contrapositive"
+              ],
+              correctAnswer: 0,
+              explanation: "Invalid! This denies the antecedent. Just because getting an A is sufficient for understanding doesn't mean it's necessary. You could understand the material but score poorly due to test anxiety, poor test-taking skills, or bad luck.",
+              logicalStructure: "Invalid: Denying the Antecedent (P→Q, ¬P, ∴¬Q)"
+            },
+            {
+              id: 26,
+              category: "Informal Fallacies",
+              difficulty: "Intermediate",
+              question: "My roommate says we should eat healthier, but they ate pizza last night, so we should ignore their advice. This is:",
+              options: [
+                "Tu Quoque (You Too) fallacy",
+                "Valid criticism of hypocrisy",
+                "Ad Hominem",
+                "Red Herring"
+              ],
+              correctAnswer: 0,
+              explanation: "This is Tu Quoque (you too) fallacy. The fact that someone doesn't follow their own advice doesn't make the advice wrong. Eating healthier is good advice regardless of whether the advisor is hypocritical about following it.",
+              logicalStructure: "Informal Fallacy - Tu Quoque: Hypocrisy doesn't invalidate the argument"
+            },
+            {
+              id: 27,
+              category: "Truth Functional Logic",
+              difficulty: "Advanced",
+              question: "If it's raining, the game is canceled. If the game is canceled, we'll go to the movies. It's raining. Therefore:",
+              options: [
+                "We'll go to the movies (Valid - Hypothetical Syllogism)",
+                "We might go to the movies",
+                "The game is canceled but we won't go to movies",
+                "Cannot determine"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid Hypothetical Syllogism! If P→Q and Q→R, and P is true, then R must be true. This is chain reasoning: raining→canceled→movies, and it's raining, so we'll go to movies. The logic is sound.",
+              logicalStructure: "Valid: Hypothetical Syllogism (P→Q, Q→R, P, ∴R)"
+            },
+            {
+              id: 28,
+              category: "Formal Fallacies",
+              difficulty: "Advanced",
+              question: "Either logic is useful or it's a waste of time. Logic is useful. Therefore, it's not a waste of time. This is:",
+              options: [
+                "Valid only if disjunction is exclusive",
+                "Invalid - False Dilemma",
+                "Valid - Disjunctive Syllogism",
+                "Invalid - both could be true"
+              ],
+              correctAnswer: 0,
+              explanation: "This depends on whether we interpret the 'or' as exclusive. If exclusive (one or the other, not both), it's valid. But the reasoning assumes logic can't be both useful AND a waste of time in some sense, which is a hidden premise.",
+              logicalStructure: "Ambiguous: Valid if exclusive OR, but requires clarification of disjunction type"
+            },
+            {
+              id: 29,
+              category: "Checking Arguments for Validity",
+              difficulty: "Advanced",
+              question: "No passing students skip class regularly. Dylan skips class regularly. Therefore, Dylan is not a passing student. This is:",
+              options: [
+                "Valid - Modus Tollens form",
+                "Invalid - Affirming the Consequent",
+                "Invalid - Denying the Antecedent",
+                "Valid but Unsound"
+              ],
+              correctAnswer: 0,
+              explanation: "Valid! Form: No A are B, x is B, therefore x is not A. If no passing students skip regularly, and Dylan does skip regularly, then Dylan cannot be a passing student. The categorical logic is correct.",
+              logicalStructure: "Valid: Categorical Modus Tollens (No A are B, x is B, ∴ x is not A)"
+            },
+            {
+              id: 30,
+              category: "Fallacy Identification",
+              difficulty: "Advanced",
+              question: "You say Dylan can't be a giraffe just because he has a long neck, but you haven't proven he ISN'T a giraffe either, so maybe he is. This commits:",
+              options: [
+                "Appeal to Ignorance (Argument from Ignorance)",
+                "Valid skepticism",
+                "Burden of Proof shift",
+                "Both A and C"
+              ],
+              correctAnswer: 3,
+              explanation: "This commits both Appeal to Ignorance (lack of proof against ≠ proof for) and improperly shifts the Burden of Proof. The person claiming Dylan IS a giraffe bears the burden of proof, not the skeptic. Absence of disproof doesn't constitute proof.",
+              logicalStructure: "Informal Fallacy - Argumentum ad Ignorantiam: Unproven ≠ True"
+            }
+          ]
+        ];
+
+        function PopowiczPracticeQuestions() {
+          const [gameMode, setGameMode] = useState('menu');
+          const [currentQuestionSet, setCurrentQuestionSet] = useState(0);
+          const [questions, setQuestions] = useState(QUESTION_SETS[0]);
+          const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+          const [selectedAnswer, setSelectedAnswer] = useState(null);
+          const [showExplanation, setShowExplanation] = useState(false);
+          const [score, setScore] = useState(0);
+          const [streak, setStreak] = useState(0);
+          const [timeLeft, setTimeLeft] = useState(45);
+          const [questionHistory, setQuestionHistory] = useState([]);
+          const [gameHistory, setGameHistory] = useState([]);
+
+          useEffect(() => {
+            if (gameMode === 'practice') {
+              if (timeLeft > 0 && !showExplanation) {
+                const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+                return () => clearTimeout(timer);
+              } else if (timeLeft === 0 && !showExplanation) {
+                handleTimeout();
+              }
+            }
+          }, [timeLeft, showExplanation, gameMode]);
+
+          const currentQuestion = questions[currentQuestionIndex];
+
+          const handleTimeout = () => {
+            setShowExplanation(true);
+            setStreak(0);
+            setQuestionHistory([...questionHistory, { 
+              question: currentQuestion.question, 
+              correct: false,
+              timedOut: true 
+            }]);
+          };
+
+          const handleAnswerSelect = (answerIndex) => {
+            if (showExplanation) return;
+            
+            setSelectedAnswer(answerIndex);
+            const isCorrect = answerIndex === currentQuestion.correctAnswer;
+            
+            setShowExplanation(true);
+            
+            if (isCorrect) {
+              const timeBonus = Math.floor(timeLeft / 5);
+              const streakBonus = streak * 10;
+              const points = 100 + timeBonus + streakBonus;
+              setScore(score + points);
+              setStreak(streak + 1);
+            } else {
+              setStreak(0);
+            }
+            
+            setQuestionHistory([...questionHistory, { 
+              question: currentQuestion.question, 
+              correct: isCorrect,
+              selectedAnswer: answerIndex,
+              timeUsed: 45 - timeLeft
+            }]);
+          };
+
+          const handleNextQuestion = () => {
+            if (currentQuestionIndex < questions.length - 1) {
+              setCurrentQuestionIndex(currentQuestionIndex + 1);
+              setSelectedAnswer(null);
+              setShowExplanation(false);
+              setTimeLeft(45);
+            } else {
+              const correctAnswers = questionHistory.filter(q => q.correct).length + (selectedAnswer === currentQuestion.correctAnswer ? 1 : 0);
+              const totalQuestions = questionHistory.length + 1;
+              const finalAccuracy = Math.round((correctAnswers / totalQuestions) * 100);
+              
+              const gameResult = {
+                date: new Date().toLocaleString(),
+                score: score + (selectedAnswer === currentQuestion.correctAnswer ? 100 + Math.floor(timeLeft / 5) + (streak * 10) : 0),
+                accuracy: finalAccuracy,
+                correct: correctAnswers,
+                total: totalQuestions,
+                questionSet: currentQuestionSet + 1
+              };
+              
+              setGameHistory([gameResult, ...gameHistory]);
+              setGameMode('results');
+            }
+          };
+
+          const startGame = (mode) => {
+            const randomSet = Math.floor(Math.random() * 3);
+            
+            const shuffledQuestions = QUESTION_SETS[randomSet].map(q => {
+              const indices = [0, 1, 2, 3];
+              
+              for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+              }
+              
+              const shuffledOptions = indices.map(i => q.options[i]);
+              const newCorrectAnswer = indices.indexOf(q.correctAnswer);
+              
+              return {
+                ...q,
+                options: shuffledOptions,
+                correctAnswer: newCorrectAnswer
+              };
+            });
+            
+            setCurrentQuestionSet(randomSet);
+            setQuestions(shuffledQuestions);
+            
+            setGameMode(mode);
+            setCurrentQuestionIndex(0);
+            setSelectedAnswer(null);
+            setShowExplanation(false);
+            setScore(0);
+            setStreak(0);
+            setTimeLeft(45);
+            setQuestionHistory([]);
+          };
+
+          const getAnswerStyle = (index) => {
+            if (!showExplanation) {
+              return selectedAnswer === index 
+                ? 'bg-blue-100 border-blue-400' 
+                : 'bg-white hover:bg-gray-50 border-gray-300';
+            }
+            
+            if (index === currentQuestion.correctAnswer) {
+              return 'bg-green-100 border-green-500';
+            }
+            
+            if (index === selectedAnswer && selectedAnswer !== currentQuestion.correctAnswer) {
+              return 'bg-red-100 border-red-500';
+            }
+            
+            return 'bg-white border-gray-300 opacity-50';
+          };
+
+          if (gameMode === 'menu') {
+            return (
+              <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center p-4">
+                <div className="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8">
+                  <div className="text-center mb-8">
+                    <div className="flex items-center justify-center mb-4">
+                      <Glasses className="w-16 h-16 text-indigo-600" />
+                    </div>
+                    <h1 className="text-4xl font-bold text-gray-800 mb-2">Popowicz Practice Questions</h1>
+                    <p className="text-gray-600">"We are what we repeatedly do. Excellence then, is not an act, but a habit" - Aristotle</p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <button
+                      onClick={() => startGame('practice')}
+                      className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-6 rounded-xl flex items-center justify-center gap-3 transition-all transform hover:scale-105"
+                    >
+                      <Play className="w-6 h-6" />
+                      Practice Mode
+                    </button>
+
+                    <button
+                      onClick={() => setGameMode('history')}
+                      className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-6 rounded-xl flex items-center justify-center gap-3 transition-all transform hover:scale-105"
+                    >
+                      <Trophy className="w-6 h-6" />
+                      View Past Results
+                    </button>
+
+                    <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 mt-6">
+                      <h3 className="font-semibold text-gray-800 mb-3">Game Features:</h3>
+                      <ul className="space-y-2 text-sm text-gray-700">
+                        <li className="flex items-start gap-2">
+                          <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                          <span>10 Dylan-style questions per game</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                          <span>Timed challenges with streak bonuses</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                          <span>Detailed explanations of logical structures</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                          <span>Categories: Logical Reasoning, Fallacy Identification, Categorical Logic, Truth Functional Logic, Inductive Reasoning, Formal/Informal Fallacies, Validity & Soundness</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          if (gameMode === 'history') {
+            return (
+              <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center p-4">
+                <div className="max-w-4xl w-full bg-white rounded-2xl shadow-2xl p-8">
+                  <div className="text-center mb-8">
+                    <Trophy className="w-16 h-16 text-purple-600 mx-auto mb-4" />
+                    <h1 className="text-4xl font-bold text-gray-800 mb-2">Past Results</h1>
+                    <p className="text-gray-600">Track your progress over time</p>
+                  </div>
+
+                  {gameHistory.length === 0 ? (
+                    <div className="text-center py-12">
+                      <p className="text-gray-500 mb-6">No games played yet. Start practicing to see your results here!</p>
+                      <button
+                        onClick={() => setGameMode('menu')}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all"
+                      >
+                        Back to Menu
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="mb-6 grid grid-cols-3 gap-4">
+                        <div className="bg-indigo-50 rounded-xl p-4 text-center">
+                          <p className="text-sm text-gray-600 mb-1">Games Played</p>
+                          <p className="text-3xl font-bold text-indigo-600">{gameHistory.length}</p>
+                        </div>
+                        <div className="bg-green-50 rounded-xl p-4 text-center">
+                          <p className="text-sm text-gray-600 mb-1">Avg Accuracy</p>
+                          <p className="text-3xl font-bold text-green-600">
+                            {Math.round(gameHistory.reduce((acc, game) => acc + game.accuracy, 0) / gameHistory.length)}%
+                          </p>
+                        </div>
+                        <div className="bg-purple-50 rounded-xl p-4 text-center">
+                          <p className="text-sm text-gray-600 mb-1">Best Score</p>
+                          <p className="text-3xl font-bold text-purple-600">
+                            {Math.max(...gameHistory.map(g => g.score))}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 mb-6 max-h-96 overflow-y-auto">
+                        {gameHistory.map((game, idx) => (
+                          <div key={idx} className="bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm text-gray-500">{game.date}</span>
+                              <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">
+                                Question Set {game.questionSet}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-center">
+                              <div>
+                                <p className="text-xs text-gray-600">Score</p>
+                                <p className="text-xl font-bold text-gray-800">{game.score}</p>
+                              </div>
+                              <div>
+                                <p className="text-xs text-gray-600">Accuracy</p>
+                                <p className="text-xl font-bold text-gray-800">{game.accuracy}%</p>
+                              </div>
+                              <div>
+                                <p className="text-xs text-gray-600">Correct</p>
+                                <p className="text-xl font-bold text-gray-800">{game.correct}/{game.total}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        onClick={() => setGameHistory([])}
+                        className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-xl transition-all mb-3"
+                      >
+                        Clear History
+                      </button>
+
+                      <button
+                        onClick={() => setGameMode('menu')}
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all"
+                      >
+                        Back to Menu
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          }
+
+          if (gameMode === 'results') {
+            const correctAnswers = questionHistory.filter(q => q.correct).length;
+            const accuracy = Math.round((correctAnswers / questionHistory.length) * 100);
+            
+            return (
+              <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center p-4">
+                <div className="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8">
+                  <div className="text-center mb-8">
+                    <Trophy className="w-20 h-20 text-yellow-500 mx-auto mb-4" />
+                    <h1 className="text-4xl font-bold text-gray-800 mb-2">Game Complete!</h1>
+                    <p className="text-xl text-gray-600">Final Score: {score} points</p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4 mb-8">
+                    <div className="bg-indigo-50 rounded-xl p-4 text-center">
+                      <p className="text-sm text-gray-600 mb-1">Accuracy</p>
+                      <p className="text-3xl font-bold text-indigo-600">{accuracy}%</p>
+                    </div>
+                    <div className="bg-green-50 rounded-xl p-4 text-center">
+                      <p className="text-sm text-gray-600 mb-1">Correct</p>
+                      <p className="text-3xl font-bold text-green-600">{correctAnswers}/{questionHistory.length}</p>
+                    </div>
+                    <div className="bg-purple-50 rounded-xl p-4 text-center">
+                      <p className="text-sm text-gray-600 mb-1">Best Streak</p>
+                      <p className="text-3xl font-bold text-purple-600">{Math.max(...questionHistory.map((_, i) => {
+                        let currentStreak = 0;
+                        let maxStreak = 0;
+                        questionHistory.forEach(q => {
+                          if (q.correct) {
+                            currentStreak++;
+                            maxStreak = Math.max(maxStreak, currentStreak);
+                          } else {
+                            currentStreak = 0;
+                          }
+                        });
+                        return maxStreak;
+                      }))}</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-xl p-6 mb-6">
+                    <h3 className="font-semibold text-gray-800 mb-4">Performance Breakdown</h3>
+                    <div className="space-y-2">
+                      {questionHistory.map((q, idx) => (
+                        <div key={idx} className="flex items-center gap-3 text-sm">
+                          {q.correct ? (
+                            <Check className="w-5 h-5 text-green-600" />
+                          ) : (
+                            <X className="w-5 h-5 text-red-600" />
+                          )}
+                          <span className={q.correct ? 'text-green-700' : 'text-red-700'}>
+                            Question {idx + 1}: {q.correct ? 'Correct' : q.timedOut ? 'Time out' : 'Incorrect'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setGameMode('menu')}
+                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all"
+                  >
+                    Back to Menu
+                  </button>
+                </div>
+              </div>
+            );
+          }
+
+          // Game Screen
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 p-4">
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-indigo-100 px-4 py-2 rounded-lg">
+                        <span className="text-sm text-gray-600">Question</span>
+                        <p className="text-2xl font-bold text-indigo-600">{currentQuestionIndex + 1}/{questions.length}</p>
+                      </div>
+                      <div className="bg-purple-100 px-4 py-2 rounded-lg">
+                        <span className="text-sm text-gray-600">Score</span>
+                        <p className="text-2xl font-bold text-purple-600">{score}</p>
+                      </div>
+                      {streak > 0 && (
+                        <div className="bg-yellow-100 px-4 py-2 rounded-lg">
+                          <span className="text-sm text-gray-600">Streak</span>
+                          <p className="text-2xl font-bold text-yellow-600">🔥 {streak}</p>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className={`flex items-center gap-2 px-4 py-2 rounded-lg ${timeLeft <= 10 ? 'bg-red-100' : 'bg-gray-100'}`}>
+                        <Timer className={`w-6 h-6 ${timeLeft <= 10 ? 'text-red-600' : 'text-gray-600'}`} />
+                        <span className={`text-2xl font-bold ${timeLeft <= 10 ? 'text-red-600' : 'text-gray-800'}`}>
+                          {timeLeft}s
+                        </span>
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setCurrentQuestionIndex(0);
+                          setSelectedAnswer(null);
+                          setShowExplanation(false);
+                          setScore(0);
+                          setStreak(0);
+                          setTimeLeft(45);
+                          setQuestionHistory([]);
+                          setGameMode('menu');
+                        }}
+                        className="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-lg font-semibold transition-all cursor-pointer"
+                      >
+                        Quit
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-xl shadow-lg p-8 mb-6">
+                  <div className="flex items-start justify-between mb-6">
+                    <div>
+                      <span className="inline-block bg-indigo-100 text-indigo-800 text-sm font-semibold px-3 py-1 rounded-full mb-2">
+                        {currentQuestion.category}
+                      </span>
+                      <span className={`inline-block ml-2 text-sm font-semibold px-3 py-1 rounded-full ${
+                        currentQuestion.difficulty === 'Beginner' ? 'bg-green-100 text-green-800' :
+                        currentQuestion.difficulty === 'Intermediate' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {currentQuestion.difficulty}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h2 className="text-xl font-semibold text-gray-800 mb-6 leading-relaxed">
+                    {currentQuestion.question}
+                  </h2>
+
+                  <div className="space-y-3">
+                    {currentQuestion.options.map((option, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleAnswerSelect(index)}
+                        disabled={showExplanation}
+                        className={`w-full text-left p-4 rounded-lg border-2 transition-all ${getAnswerStyle(index)} ${
+                          !showExplanation ? 'cursor-pointer' : 'cursor-default'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
+                            showExplanation && index === currentQuestion.correctAnswer ? 'bg-green-500 text-white' :
+                            showExplanation && index === selectedAnswer && selectedAnswer !== currentQuestion.correctAnswer ? 'bg-red-500 text-white' :
+                            'bg-gray-200 text-gray-700'
+                          }`}>
+                            {String.fromCharCode(65 + index)}
+                          </div>
+                          <span className="flex-1">{option}</span>
+                          {showExplanation && index === currentQuestion.correctAnswer && (
+                            <Check className="w-6 h-6 text-green-600" />
+                          )}
+                          {showExplanation && index === selectedAnswer && selectedAnswer !== currentQuestion.correctAnswer && (
+                            <X className="w-6 h-6 text-red-600" />
+                          )}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+
+                  {showExplanation && (
+                    <div className="mt-6 space-y-4">
+                      <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <h3 className="font-semibold text-blue-900 mb-2">Explanation</h3>
+                        <p className="text-blue-800">{currentQuestion.explanation}</p>
+                      </div>
+
+                      <div className="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg">
+                        <h3 className="font-semibold text-purple-900 mb-2">Logical Structure</h3>
+                        <p className="text-purple-800 font-mono text-sm">{currentQuestion.logicalStructure}</p>
+                      </div>
+
+                      <button
+                        onClick={handleNextQuestion}
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-all"
+                      >
+                        {currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'See Results'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<PopowiczPracticeQuestions />);
+    </script>
+</body>
+</html>
